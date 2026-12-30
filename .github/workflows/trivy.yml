@@ -6,7 +6,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: "0 9 * * 1" # Mondays 09:00 UTC, after the weekly image rebuild
+    - cron: "15 9 * * 1" # Mondays 09:15 UTC, after the weekly image rebuild
   workflow_dispatch:
 
 permissions:

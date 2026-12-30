@@ -12,14 +12,17 @@ on:
       - conf/**
       - .github/workflows/**
   # Weekly rebuild so pinned nginx alpine tags still pick up Alpine security
-  # patches. GitHub disables schedules after 60 days of repo inactivity;
-  # Dependabot + this cron keep the cadence alive.
+  # patches. GitHub disables schedules after 60 days of repo inactivity.
+  # Changing this cron value reactivates a disabled schedule.
   schedule:
-    - cron: "0 8 * * 1" # Every Monday at 08:00 UTC
+    - cron: "15 8 * * 1" # Every Monday at 08:15 UTC
 jobs:
   build_and_push:
     name: Build and Push Docker Image
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
 
     env:
       BASE_IMAGE: "nginx:1.31.11-alpine"
@@ -66,8 +69,8 @@ jobs:
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GH_REGISTRY_TOKEN }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Prepare tags
         id: prep_tags
