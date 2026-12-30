@@ -1,8 +1,7 @@
 load_module /usr/lib/nginx/modules/ngx_http_subs_filter_module.so;
 
-user root;
 worker_processes 5;
-pid /run/nginx.pid;
+pid /tmp/nginx.pid;
 
 error_log /dev/stdout info;
 
